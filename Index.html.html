@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indiana ARNG — DES Medical Retirement Pay Guide</title>
+<style>
+  :root {
+    --forest-deep: #1F3F1F;
+    --forest: #2C5F2D;
+    --moss: #97BC62;
+    --gold: #C8A951;
+    --cream: #F5F5EF;
+    --ink: #1A1A1A;
+    --sub: #4A4A4A;
+    --line: #D8D5C9;
+    --red: #8B2E2E;
+    --red-bg: #FFF1F0;
+    --info-bg: #E8F0E1;
+    --warn-bg: #FFF8E1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .topbar { background: var(--forest-deep); color: white; padding: 1.25rem 1.5rem; border-bottom: 4px solid var(--gold); }
+  .topbar-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .topbar h1 { margin: 0; font-family: Georgia, serif; font-size: 1.5rem; }
+  .topbar .sub { color: var(--moss); font-size: 0.95rem; font-style: italic; }
+  .topbar .tag { background: var(--gold); color: var(--forest-deep); padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; }
+  nav.toc { background: white; border-bottom: 1px solid var(--line); padding: 0.75rem 1.5rem; position: sticky; top: 0; z-index: 10; }
+  .toc-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.85rem; }
+  .toc-inner a { color: var(--forest); text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; padding-bottom: 2px; transition: border-color 0.15s; }
+  .toc-inner a:hover { border-bottom-color: var(--gold); }
+  main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+  section { margin-bottom: 2.5rem; scroll-margin-top: 70px; }
+  h2 { font-family: Georgia, serif; color: var(--forest-deep); font-size: 1.6rem; margin: 0 0 0.5rem; padding-left: 0.75rem; border-left: 4px solid var(--gold); }
+  h2 .subtitle { display: block; font-family: -apple-system, sans-serif; font-size: 0.95rem; font-weight: normal; font-style: italic; color: var(--sub); margin-top: 0.25rem; }
+  h3 { font-family: Georgia, serif; color: var(--forest); font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+  p { margin: 0.5rem 0; }
+  .card { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin: 0.75rem 0; }
+  .card.accent { border-left: 4px solid var(--forest); }
+  .card.warn { border-left: 4px solid var(--gold); background: var(--warn-bg); }
+  .card.danger { border-left: 4px solid var(--red); background: var(--red-bg); }
+  .card.info { border-left: 4px solid var(--forest); background: var(--info-bg); }
+  .card h4 { margin: 0 0 0.5rem; font-family: Georgia, serif; font-size: 1rem; color: var(--forest-deep); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  ul { padding-left: 1.25rem; margin: 0.4rem 0; }
+  li { margin: 0.2rem 0; }
+  .formula { background: var(--cream); border: 1px dashed var(--forest); border-radius: 6px; padding: 0.5rem 0.75rem; font-family: "Consolas", "Monaco", monospace; font-size: 0.95rem; margin: 0.5rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; background: white; font-size: 0.9rem; }
+  th { background: var(--forest); color: white; text-align: left; padding: 0.6rem 0.75rem; font-weight: 600; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: none; }
+  .calc-form { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; }
+  .calc-section-title { font-size: 0.85rem; font-weight: 600; color: var(--forest-deep); text-transform: uppercase; letter-spacing: 0.5px; margin: 1rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); }
+  .calc-section-title:first-child { margin-top: 0; }
+  .calc-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 0.75rem; }
+  .calc-form .row.row3 { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 700px) { .calc-form .row, .calc-form .row.row3 { grid-template-columns: 1fr; } }
+  .calc-form label { display: block; font-size: 0.85rem; color: var(--sub); margin-bottom: 0.25rem; font-weight: 500; }
+  .calc-form input, .calc-form select { width: 100%; padding: 0.5rem 0.6rem; font-size: 0.95rem; border: 1px solid var(--line); border-radius: 4px; background: white; font-family: inherit; }
+  .calc-form input:focus, .calc-form select:focus { outline: none; border-color: var(--forest); box-shadow: 0 0 0 2px rgba(44, 95, 45, 0.2); }
+  .calc-form .computed { background: var(--info-bg); border: 1px solid var(--forest); padding: 0.5rem 0.6rem; border-radius: 4px; font-weight: 600; color: var(--forest-deep); font-variant-numeric: tabular-nums; }
+  .calc-form .helper { font-size: 0.75rem; color: var(--sub); margin-top: 0.25rem; font-style: italic; }
+  .alert { padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.85rem; margin: 0.75rem 0; display: none; }
+  .alert.warn { background: var(--warn-bg); border: 1px solid var(--gold); color: var(--sub); }
+  .alert.info { background: var(--info-bg); border: 1px solid var(--forest); color: var(--forest-deep); }
+  .best-outcome { background: linear-gradient(to right, var(--forest), var(--forest-deep)); color: white; border-radius: 8px; padding: 1.25rem; margin: 1.25rem 0; border-left: 6px solid var(--gold); }
+  .best-outcome .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 0.4rem; }
+  .best-outcome .winner { font-size: 1.4rem; font-family: Georgia, serif; font-weight: bold; margin-bottom: 0.3rem; }
+  .best-outcome .winner-amount { font-size: 1.8rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem; }
+  .best-outcome .reason { font-size: 0.9rem; opacity: 0.92; line-height: 1.5; }
+  .blocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 1rem 0; }
+  @media (max-width: 700px) { .blocks { grid-template-columns: repeat(2, 1fr); } }
+  .block { background: var(--cream); border-radius: 6px; padding: 0.75rem; }
+  .block .lbl { font-size: 0.75rem; color: var(--sub); }
+  .block .val { font-size: 1.25rem; font-weight: 600; margin-top: 0.15rem; }
+  .block .hint { font-size: 0.7rem; color: var(--sub); margin-top: 0.1rem; }
+  .scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1rem 0; }
+  @media (max-width: 700px) { .scenarios { grid-template-columns: 1fr; } }
+  .scen { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 0.85rem; transition: all 0.2s; }
+  .scen.winner { border: 2px solid var(--gold); box-shadow: 0 0 0 2px rgba(200, 169, 81, 0.2); }
+  .scen h5 { margin: 0 0 0.25rem; font-family: Georgia, serif; font-size: 1rem; color: var(--forest-deep); display: flex; align-items: center; justify-content: space-between; }
+  .winner-badge { background: var(--gold); color: var(--forest-deep); font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .scen .stat-label { font-size: 0.7rem; color: var(--sub); margin-top: 0.5rem; }
+  .scen .stat-val { font-size: 0.9rem; }
+  .scen .total-line { border-top: 1px solid var(--line); margin-top: 0.5rem; padding-top: 0.5rem; }
+  .scen .total-line .lbl { font-size: 0.7rem; color: var(--sub); }
+  .scen .total-line .v { font-size: 1.2rem; font-weight: 600; }
+  .scen .taxfree { font-size: 0.7rem; color: var(--forest); margin-top: 0.15rem; }
+  .scen.dim { opacity: 0.5; }
+  .scen .status { font-size: 0.7rem; color: var(--sub); font-style: italic; margin-bottom: 0.5rem; }
+  footer { background: var(--forest-deep); color: var(--moss); padding: 2rem 1.5rem; margin-top: 2rem; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; font-size: 0.85rem; }
+  footer h3 { color: var(--gold); font-family: Georgia, serif; margin: 0 0 0.5rem; }
+  footer a { color: white; }
+  .disclaimer { font-size: 0.75rem; color: var(--line); margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #444; font-style: italic; }
+  .print-btn { background: white; color: var(--forest-deep); border: 1px solid var(--gold); padding: 0.4rem 0.85rem; font-size: 0.85rem; border-radius: 4px; cursor: pointer; font-weight: 500; }
+  .print-btn:hover { background: var(--gold); }
+  @media print {
+    nav.toc, .print-btn, .topbar .tag { display: none; }
+    body { background: white; }
+    section { page-break-inside: avoid; }
+    .topbar { background: white !important; color: var(--ink) !important; border-bottom: 2px solid var(--forest); }
+    .topbar h1, .topbar .sub { color: var(--forest-deep) !important; }
+    footer { background: white; color: var(--ink); border-top: 2px solid var(--forest); }
+    footer h3 { color: var(--forest-deep); }
+    footer a { color: var(--ink); }
+    .best-outcome { background: var(--cream) !important; color: var(--ink) !important; border-left: 6px solid var(--gold); }
+    .best-outcome .label, .best-outcome .winner-amount { color: var(--forest-deep) !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <h1>Indiana Army National Guard</h1>
+      <div class="sub">Medical Retirement Pay Guide for Soldiers in the DES Process</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span class="tag">FOR INFORMATION ONLY</span>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#overview">Overview</a>
+    <a href="#chapter61">Chapter 61</a>
+    <a href="#vawaiver">VA Waiver</a>
+    <a href="#crdp">CRDP</a>
+    <a href="#crsc">CRSC</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#paydays">Paydays</a>
+    <a href="#indiana">Indiana Specifics</a>
+    <a href="#forms">Forms &amp; Contacts</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="overview">
+  <h2>What This Guide Covers
+    <span class="subtitle">If you're going through the Disability Evaluation System (DES), this is what you need to understand about your future retirement pay</span>
+  </h2>
+  <p>The DES process determines whether the Army keeps you, separates you with severance, or medically retires you under <strong>Chapter 61</strong>. If you're medically retired, you'll receive monthly pay for life — but the math is more complicated than a normal 20-year retirement because three federal programs interact: DoD retired pay, VA disability compensation, and one of two concurrent-receipt programs (CRDP or CRSC).</p>
+  <p>This page walks through each piece, gives Indiana-specific tax and contact info, and includes an interactive calculator so you can estimate your own situation. Numbers here are illustrative — your actual entitlement is determined by the PEB, DFAS, and the VA.</p>
+
+  <div class="grid-3" style="margin-top: 1rem;">
+    <div class="card accent">
+      <h4>1. DoD Retired Pay</h4>
+      <p style="font-size: 0.85rem; margin: 0;">Paid monthly by DFAS. Calculated from your High-3 base pay using one of two formulas — whichever pays more.</p>
+    </div>
+    <div class="card accent">
+      <h4>2. VA Disability</h4>
+      <p style="font-size: 0.85rem; margin: 0;">Paid monthly by the VA. Tax-free. Triggers the "VA Waiver" that reduces your DoD retired pay dollar-for-dollar.</p>
+    </div>
+    <div class="card accent">
+      <h4>3. CRDP or CRSC</h4>
+      <p style="font-size: 0.85rem; margin: 0;">Either restores (CRDP) or reimburses (CRSC) the amount the waiver took away. You can only get one of them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="chapter61">
+  <h2>Chapter 61 — Medical Retirement
+    <span class="subtitle">Under 10 U.S.C. Chapter 61, MEB/PEB-driven, paid by DFAS</span>
+  </h2>
+
+  <h3>Who qualifies</h3>
+  <p>You qualify for medical retirement (not just separation) when the PEB finds you unfit AND either:</p>
+  <ul>
+    <li>Your DoD disability rating is <strong>30% or higher</strong>, OR</li>
+    <li>You have <strong>20+ years of qualifying service</strong></li>
+  </ul>
+  <p>Below 30% with under 20 years means medical <em>separation</em> with a one-time severance payment, not lifetime retirement pay.</p>
+
+  <h3>PDRL vs. TDRL</h3>
+  <div class="grid-2">
+    <div class="card accent">
+      <h4>PDRL — Permanent Disability Retired List</h4>
+      <p style="font-size: 0.9rem; margin: 0;">For conditions that are stable and permanent. Full retiree benefits. Pay begins immediately — no wait until age 60.</p>
+    </div>
+    <div class="card accent">
+      <h4>TDRL — Temporary Disability Retired List</h4>
+      <p style="font-size: 0.9rem; margin: 0;">For conditions not yet stable. Minimum 50% of base pay. Periodic re-exams every 18 months. Maximum 3 years on TDRL (post-2017 placements).</p>
+    </div>
+  </div>
+
+  <h3>The two formulas (DFAS pays the higher result)</h3>
+
+  <div class="card">
+    <h4>Formula A — Disability Method</h4>
+    <div class="formula">High-3 base pay × DoD disability % &nbsp;&nbsp; (capped at 75%)</div>
+    <p style="font-size: 0.9rem; margin: 0;">Uses your PEB rating. Common winner for Soldiers retired with under 20 years and a high disability rating.</p>
+  </div>
+
+  <div class="card">
+    <h4>Formula B — Longevity Method</h4>
+    <div class="formula">High-3 base pay × (Years of service × 2.5%) &nbsp;&nbsp; (capped at 75%; 2.0% under BRS)</div>
+    <p style="font-size: 0.9rem; margin: 0;"><strong>Guard "years of service"</strong> means total retirement points ÷ 360 (not calendar years). A Soldier with 18 calendar years of traditional drilling plus two deployments might have ~2,250 points = ~6.25 equivalent years.</p>
+  </div>
+
+  <div class="card info">
+    <h4>How the Guard High-3 is calculated</h4>
+    <p style="font-size: 0.9rem; margin: 0;">DFAS uses the basic pay you <em>would have received</em> if serving on active duty during your 36 highest-paying months at your rank and time-in-service — based on the published pay tables. It's not your actual drill check average.</p>
+  </div>
+</section>
+
+<section id="vawaiver">
+  <h2>The VA Waiver
+    <span class="subtitle">Why your DoD retired pay gets reduced</span>
+  </h2>
+
+  <p>Federal law generally prohibits receiving two federal payments for the same purpose. Because DoD retired pay and VA disability compensation both address your career-ending condition, you have to <strong>waive</strong> an amount of taxable DoD retired pay equal to your tax-free VA payment.</p>
+
+  <div class="card">
+    <h4>The mechanics, step by step</h4>
+    <ol style="font-size: 0.9rem;">
+      <li>DFAS calculates your <strong>gross retired pay</strong> using the formulas above.</li>
+      <li>The VA notifies DFAS of your monthly VA compensation amount.</li>
+      <li>DFAS subtracts that exact amount from your retired pay (the "VA Waiver").</li>
+      <li>You receive the reduced DFAS check (taxable) <strong>plus</strong> the VA check (tax-free).</li>
+      <li>Net cash is similar, but a larger share is now tax-free.</li>
+    </ol>
+  </div>
+
+  <div class="card info">
+    <h4>Why the waiver isn't all bad</h4>
+    <p style="font-size: 0.9rem; margin: 0;">Even without CRDP or CRSC, the waiver shifts income from taxable to tax-free. For someone in a 22% federal bracket with $2,000 of VA comp, that's roughly $440/month in tax savings — even before Indiana's full state exemption is applied.</p>
+  </div>
+</section>
+
+<section id="crdp">
+  <h2>CRDP — Concurrent Retirement and Disability Pay
+    <span class="subtitle">Eliminates the VA waiver. Automatic. Taxable.</span>
+  </h2>
+
+  <p>CRDP turns the VA Waiver off. Your full retired pay is restored, and you still keep your VA disability check on top.</p>
+
+  <h3>Eligibility</h3>
+  <ul>
+    <li><strong>20+ years of qualifying service</strong> (creditable years)</li>
+    <li><strong>VA disability rating of 50% or higher</strong></li>
+    <li>Receiving retired pay reduced by a VA waiver</li>
+    <li><strong>Automatic</strong> — DFAS enrolls you. No application.</li>
+  </ul>
+
+  <div class="card danger">
+    <h4>⚠ Critical Chapter 61 limit</h4>
+    <p style="font-size: 0.9rem; margin: 0 0 0.5rem;"><strong>Medical retirees with under 20 years of service are NOT eligible for CRDP.</strong> Even at a 100% VA rating with a 100% DoD rating, no CRDP if you have fewer than 20 creditable years.</p>
+    <p style="font-size: 0.9rem; margin: 0;">For retirees who DO qualify, CRDP is capped at the longevity portion of retired pay (High-3 × years × 2.5%), not the disability-inflated amount. This is the single biggest reason Guard medical retirees should look hard at CRSC instead.</p>
+  </div>
+
+  <h3>Other CRDP features</h3>
+  <ul>
+    <li>Restored pay is taxable (federal). <strong>Indiana exempts it fully.</strong></li>
+    <li>Shows up as a single line on your DFAS Retiree Account Statement.</li>
+    <li>Divisible in divorce under USFSPA.</li>
+  </ul>
+</section>
+
+<section id="crsc">
+  <h2>CRSC — Combat-Related Special Compensation
+    <span class="subtitle">Reimburses the waiver for combat-related disabilities. Tax-free. Application required.</span>
+  </h2>
+
+  <p>CRSC does NOT eliminate the VA waiver. Instead, HRC determines which of your disabilities are combat-related, and DFAS pays a separate tax-free CRSC check that reimburses the waived retired pay attributable to those conditions.</p>
+
+  <h3>Eligibility</h3>
+  <ul>
+    <li>Receiving military retired pay (<strong>includes Chapter 61 retirees with under 20 years</strong>)</li>
+    <li>VA rating of <strong>10% or higher</strong> for a combat-related condition</li>
+    <li>Retired pay reduced by a VA waiver</li>
+    <li><strong>Application required:</strong> DD Form 2860 to HRC with supporting medical and service docs</li>
+  </ul>
+
+  <h3>What "combat-related" means</h3>
+  <div class="grid-2">
+    <div class="card accent">
+      <h4>Armed Conflict (AC)</h4>
+      <p style="font-size: 0.9rem; margin: 0;">Incurred from enemy action or while engaging the enemy.</p>
+    </div>
+    <div class="card accent">
+      <h4>Hazardous Service (HS)</h4>
+      <p style="font-size: 0.9rem; margin: 0;">Parachute/airborne ops, demolition duty, dive duty, etc.</p>
+    </div>
+    <div class="card accent">
+      <h4>Simulating War (SW)</h4>
+      <p style="font-size: 0.9rem; margin: 0;">Combat training exercises, live-fire training, tactical road marches.</p>
+    </div>
+    <div class="card accent">
+      <h4>Instrumentality of War (IN)</h4>
+      <p style="font-size: 0.9rem; margin: 0;">Caused by military weapon/vehicle: tank, Humvee, aircraft, IED.</p>
+    </div>
+  </div>
+
+  <div class="card warn">
+    <h4>Special rule for Chapter 61 retirees</h4>
+    <p style="font-size: 0.9rem; margin: 0;">For Chapter 61 retirees, the CRSC payment is capped at the difference between disability-based retired pay and longevity-based retired pay. The lower your years of service relative to your disability %, the more CRSC may be reduced. This rarely zeros it out, but it does limit the maximum.</p>
+  </div>
+</section>
+
+<section id="calculator">
+  <h2>Estimate Your Pay
+    <span class="subtitle">Enter rank, time in service, and retirement points — the calculator handles the rest</span>
+  </h2>
+
+  <div class="calc-form">
+
+    <div class="calc-section-title">Step 1 — Your service profile</div>
+    <div class="row row3">
+      <div>
+        <label for="rank">Rank (pay grade)</label>
+        <select id="rank">
+          <optgroup label="Enlisted">
+            <option value="E5">E-5 / SGT</option>
+            <option value="E6">E-6 / SSG</option>
+            <option value="E7" selected>E-7 / SFC</option>
+            <option value="E8">E-8 / MSG / 1SG</option>
+            <option value="E9">E-9 / SGM / CSM</option>
+          </optgroup>
+          <optgroup label="Warrant Officer">
+            <option value="W1">W-1 / WO1</option>
+            <option value="W2">W-2 / CW2</option>
+            <option value="W3">W-3 / CW3</option>
+            <option value="W4">W-4 / CW4</option>
+            <option value="W5">W-5 / CW5</option>
+          </optgroup>
+          <optgroup label="Officer">
+            <option value="O1">O-1 / 2LT</option>
+            <option value="O2">O-2 / 1LT</option>
+            <option value="O3">O-3 / CPT</option>
+            <option value="O4">O-4 / MAJ</option>
+            <option value="O5">O-5 / LTC</option>
+            <option value="O6">O-6 / COL</option>
+          </optgroup>
+        </select>
+      </div>
+      <div>
+        <label for="tis">Time in service for pay (years)</label>
+        <select id="tis">
+          <option value="2">Under 2</option>
+          <option value="3">Over 2</option>
+          <option value="4">Over 3</option>
+          <option value="6">Over 4</option>
+          <option value="8">Over 6</option>
+          <option value="10">Over 8</option>
+          <option value="12">Over 10</option>
+          <option value="14" selected>Over 12</option>
+          <option value="16">Over 14</option>
+          <option value="18">Over 16</option>
+          <option value="20">Over 18</option>
+          <option value="22">Over 20</option>
+          <option value="24">Over 22</option>
+          <option value="26">Over 24</option>
+          <option value="30">Over 26</option>
+          <option value="34">Over 30</option>
+          <option value="38">Over 34</option>
+        </select>
+      </div>
+      <div>
+        <label for="basepay">High-3 monthly base pay ($)</label>
+        <input type="number" id="basepay" min="1500" max="25000" step="50">
+        <div class="helper">Auto-filled from 2025/2026 tables. Edit to override; double-click to reset.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="points">Total retirement points (from your NGB 23B)</label>
+        <input type="number" id="points" value="4500" min="0" max="15000" step="50">
+        <div class="helper">Active duty: 1 pt/day. Drill year: ~78 pts. Deployment year: ~365 pts.</div>
+      </div>
+      <div>
+        <label>Creditable years (auto-computed)</label>
+        <div class="computed" id="years-display">12.50 years</div>
+        <div class="helper">Points ÷ 360. This drives Formula B and CRDP eligibility.</div>
+      </div>
+    </div>
+
+    <div class="calc-section-title">Step 2 — Disability ratings</div>
+    <div class="row row3">
+      <div>
+        <label for="dodrating">DoD disability rating (%)</label>
+        <select id="dodrating">
+          <option value="30">30%</option>
+          <option value="40">40%</option>
+          <option value="50">50%</option>
+          <option value="60">60%</option>
+          <option value="70" selected>70%</option>
+          <option value="80">80%</option>
+          <option value="90">90%</option>
+          <option value="100">100%</option>
+        </select>
+      </div>
+      <div>
+        <label for="varating">VA disability rating (%)</label>
+        <select id="varating">
+          <option value="0">0%</option>
+          <option value="10">10%</option>
+          <option value="20">20%</option>
+          <option value="30">30%</option>
+          <option value="40">40%</option>
+          <option value="50">50%</option>
+          <option value="60">60%</option>
+          <option value="70">70%</option>
+          <option value="80" selected>80%</option>
+          <option value="90">90%</option>
+          <option value="100">100%</option>
+        </select>
+      </div>
+      <div>
+        <label for="crscrating">CRSC combat-related rating (%)</label>
+        <select id="crscrating">
+          <option value="0">0% (none)</option>
+          <option value="10">10%</option>
+          <option value="20">20%</option>
+          <option value="30">30%</option>
+          <option value="40">40%</option>
+          <option value="50">50%</option>
+          <option value="60" selected>60%</option>
+          <option value="70">70%</option>
+          <option value="80">80%</option>
+          <option value="90">90%</option>
+          <option value="100">100%</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="deps">Dependent status (affects VA rate)</label>
+        <select id="deps">
+          <option value="alone" selected>No dependents</option>
+          <option value="spouse">Spouse only</option>
+          <option value="spouse1child">Spouse + 1 child</option>
+          <option value="spouse2child">Spouse + 2 children</option>
+        </select>
+      </div>
+      <div></div>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <div class="best-outcome" id="best-outcome">
+      <div class="label">Your best monthly outcome</div>
+      <div class="winner" id="best-winner">—</div>
+      <div class="winner-amount" id="best-amount">$0</div>
+      <div class="reason" id="best-reason">Enter your information above to see results.</div>
+    </div>
+
+    <h3 style="margin-top: 1.25rem;">Building blocks</h3>
+    <div class="blocks">
+      <div class="block">
+        <div class="lbl">Gross retired pay</div>
+        <div class="val" id="gross">$0</div>
+        <div class="hint" id="grossmethod">—</div>
+      </div>
+      <div class="block">
+        <div class="lbl">VA disability</div>
+        <div class="val" id="vacomp">$0</div>
+        <div class="hint">tax-free</div>
+      </div>
+      <div class="block">
+        <div class="lbl">VA waiver applied</div>
+        <div class="val" id="waiver">$0</div>
+        <div class="hint">deducted from DFAS</div>
+      </div>
+      <div class="block">
+        <div class="lbl">Longevity cap</div>
+        <div class="val" id="longcap">$0</div>
+        <div class="hint">CRDP/CRSC ceiling</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 1.25rem;">Three scenarios compared</h3>
+    <div class="scenarios">
+      <div class="scen" id="scen-waiver">
+        <h5><span>Waiver Only</span><span class="winner-badge" id="badge-w" style="display:none">BEST</span></h5>
+        <div class="status">No CRDP, no CRSC</div>
+        <div class="stat-label">DFAS check</div>
+        <div class="stat-val" id="w-dfas">$0</div>
+        <div class="stat-label">VA check</div>
+        <div class="stat-val" id="w-va">$0</div>
+        <div class="stat-label">CRSC check</div>
+        <div class="stat-val" id="w-crsc">$0</div>
+        <div class="total-line">
+          <div class="lbl">Total / month</div>
+          <div class="v" id="w-total">$0</div>
+          <div class="taxfree" id="w-taxfree">tax-free: $0</div>
+        </div>
+      </div>
+
+      <div class="scen" id="scen-crdp">
+        <h5><span>With CRDP</span><span class="winner-badge" id="badge-c" style="display:none">BEST</span></h5>
+        <div class="status" id="crdpstatus">automatic</div>
+        <div class="stat-label">DFAS check</div>
+        <div class="stat-val" id="c-dfas">$0</div>
+        <div class="stat-label">VA check</div>
+        <div class="stat-val" id="c-va">$0</div>
+        <div class="stat-label">CRSC check</div>
+        <div class="stat-val" id="c-crsc">$0</div>
+        <div class="total-line">
+          <div class="lbl">Total / month</div>
+          <div class="v" id="c-total">$0</div>
+          <div class="taxfree" id="c-taxfree">tax-free: $0</div>
+        </div>
+      </div>
+
+      <div class="scen" id="scen-crsc">
+        <h5><span>With CRSC</span><span class="winner-badge" id="badge-s" style="display:none">BEST</span></h5>
+        <div class="status" id="crscstatus">DD 2860 to HRC</div>
+        <div class="stat-label">DFAS check</div>
+        <div class="stat-val" id="s-dfas">$0</div>
+        <div class="stat-label">VA check</div>
+        <div class="stat-val" id="s-va">$0</div>
+        <div class="stat-label">CRSC check</div>
+        <div class="stat-val" id="s-crsc">$0</div>
+        <div class="total-line">
+          <div class="lbl">Total / month</div>
+          <div class="v" id="s-total">$0</div>
+          <div class="taxfree" id="s-taxfree">tax-free: $0</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size: 0.75rem; color: var(--sub); margin-top: 1rem;">Estimates only. Base pay auto-fills as the average of 2025 and 2026 DFAS pay tables at the selected rank/TIS (a reasonable High-3 approximation; your actual High-3 averages your 36 highest-pay months). VA rates are 2025 published figures. CRSC payable is approximated using the VA compensation table for the combat-related percentage, capped at the lesser of the waiver or the longevity portion of retired pay. Actual CRSC is determined by HRC and DFAS. Federal/state taxes, SBP premiums, former-spouse division, and severance pay are not modeled.</p>
+  </div>
+</section>
+
+<section id="paydays">
+  <h2>When and How You Get Paid
+    <span class="subtitle">DFAS pays retirees monthly, in arrears</span>
+  </h2>
+
+  <div class="grid-2">
+    <div class="card accent">
+      <h4>Pay date schedule</h4>
+      <ul style="font-size: 0.9rem;">
+        <li>Pay is for the prior month, deposited on the <strong>1st business day</strong> of the following month</li>
+        <li>If the 1st falls on a weekend/federal holiday, paid the <strong>preceding business day</strong></li>
+        <li>VA disability follows the same 1st-business-day rule</li>
+        <li>CRSC (if approved) arrives as a <strong>separate monthly DFAS payment</strong></li>
+        <li>Some banks (USAA, Navy Federal) post deposits 1-2 days early</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h4>Common deductions</h4>
+      <ul style="font-size: 0.9rem;">
+        <li>Federal income tax (taxable retired-pay portion only)</li>
+        <li>State income tax — <strong>$0 in Indiana</strong> for military retirement</li>
+        <li>VA Waiver (unless eliminated by CRDP)</li>
+        <li>SBP premiums (if elected at retirement)</li>
+        <li>Former-spouse share under USFSPA court order</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Setting up your retired pay</h3>
+  <ol>
+    <li>Submit <strong>DD Form 2656</strong> (Data for Payment of Retired Personnel) to the INARNG Retirements Office BEFORE your effective retirement date.</li>
+    <li>The INARNG RSO reviews the packet and forwards to DFAS with your NGB-23 and retirement orders.</li>
+    <li>File your VA claim in parallel — usually through the IDES process.</li>
+    <li>Once VA rating is final, file <strong>DD Form 2860</strong> for CRSC if you have any combat-related conditions.</li>
+    <li>Set up your <a href="https://mypay.dfas.mil" target="_blank" rel="noopener">myPay account</a> for monthly statement access.</li>
+  </ol>
+</section>
+
+<section id="indiana">
+  <h2>Indiana-Specific Information
+    <span class="subtitle">Tax treatment and where to get help</span>
+  </h2>
+
+  <div class="card info">
+    <h4>Indiana state tax on military retirement: $0</h4>
+    <p style="font-size: 0.9rem; margin: 0;">Under <strong>IC 6-3-2-4</strong>, Indiana fully exempts military retirement pay and survivor benefits from state income tax — <strong>100% deductible, no age requirement, no dollar cap</strong>. This applies to your DFAS retirement check, CRDP restoration, and any SBP annuity paid to a surviving spouse.</p>
+  </div>
+
+  <div class="card">
+    <h4>What's still taxable</h4>
+    <ul style="font-size: 0.9rem; margin: 0;">
+      <li><strong>Federal:</strong> DFAS retired pay (the portion not waived), CRDP restoration. VA disability and CRSC are federally tax-free.</li>
+      <li><strong>State (Indiana):</strong> Nothing — all military retirement pay is deductible.</li>
+      <li><strong>Local (Indiana county):</strong> Same treatment as state.</li>
+    </ul>
+  </div>
+
+  <h3>Other Indiana veteran benefits worth knowing</h3>
+  <ul>
+    <li><strong>Property tax deduction</strong> for disabled veterans (up to $14,000 deduction)</li>
+    <li><strong>Vehicle excise tax deduction</strong> for disabled veterans</li>
+    <li><strong>Free hunting/fishing licenses</strong> for disabled veterans</li>
+    <li><strong>Indiana Department of Veterans Affairs</strong> — county service officers provide free claims assistance</li>
+  </ul>
+</section>
+
+<section id="forms">
+  <h2>Forms, Resources, and Contacts
+    <span class="subtitle">Indiana ARNG-specific points of contact</span>
+  </h2>
+
+  <h3>Key forms</h3>
+  <table>
+    <thead>
+      <tr><th>Form</th><th>Purpose</th><th>Submit to</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>DD 2656</strong></td><td>Data for Payment of Retired Personnel — SBP, direct deposit, withholding</td><td>INARNG Retirements Office → DFAS</td></tr>
+      <tr><td><strong>DD 2860</strong></td><td>Claim for Combat-Related Special Compensation</td><td>HRC Fort Knox</td></tr>
+      <tr><td><strong>DD 827</strong></td><td>Application for arrears of retired pay / audit request</td><td>DFAS R&amp;A Pay</td></tr>
+      <tr><td><strong>NGB Form 23B</strong></td><td>Retirement Points Statement (verify creditable years)</td><td>Available via HRC Soldier portal or RSO</td></tr>
+      <tr><td><strong>VA Form 21-526EZ</strong></td><td>Disability compensation claim (usually filed in IDES)</td><td>VA.gov</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Indiana ARNG &amp; federal contacts</h3>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>INARNG Retirements Office (RPAM)</h4>
+      <p style="font-size: 0.9rem; margin: 0;">
+        <strong>Phone:</strong> 317-964-7043 or 317-964-7097<br>
+        <strong>Email:</strong> <a href="mailto:ng.in.inarng.list.j1psb-retirements-rpam@army.mil">ng.in.inarng.list.j1psb-retirements-rpam@army.mil</a><br>
+        <strong>Address:</strong> Indiana Joint Force HQ, 2002 S Holt Rd, Indianapolis, IN 46241
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>DFAS Retired &amp; Annuitant Pay</h4>
+      <p style="font-size: 0.9rem; margin: 0;">
+        <strong>Phone:</strong> 1-800-321-1080 (or 1-888-DFAS-411)<br>
+        <strong>Web:</strong> <a href="https://www.dfas.mil/retiredmilitary" target="_blank" rel="noopener">dfas.mil/retiredmilitary</a><br>
+        <strong>Address:</strong> 8899 E 56th St, Indianapolis, IN 46249 (right here in Indy)<br>
+        <strong>myPay:</strong> <a href="https://mypay.dfas.mil" target="_blank" rel="noopener">mypay.dfas.mil</a>
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Army HRC — CRSC Branch</h4>
+      <p style="font-size: 0.9rem; margin: 0;">
+        <strong>Phone:</strong> 1-866-281-3254<br>
+        <strong>Web:</strong> <a href="https://www.hrc.army.mil/content/957" target="_blank" rel="noopener">hrc.army.mil/content/957</a><br>
+        <strong>Mail DD 2860 to:</strong> US Army HRC, ATTN: AHRC-PDP-C (CRSC), 1600 Spearhead Division Ave, Fort Knox, KY 40122
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>VA — Indianapolis Regional Office</h4>
+      <p style="font-size: 0.9rem; margin: 0;">
+        <strong>Phone:</strong> 1-800-827-1000<br>
+        <strong>Web:</strong> <a href="https://www.va.gov" target="_blank" rel="noopener">VA.gov</a><br>
+        <strong>VA Indianapolis RO:</strong> 575 N Pennsylvania St, Indianapolis, IN 46204
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Indiana Dept of Veterans Affairs</h4>
+      <p style="font-size: 0.9rem; margin: 0;">
+        <strong>Phone:</strong> 317-232-3910<br>
+        <strong>Web:</strong> <a href="https://www.in.gov/dva/" target="_blank" rel="noopener">in.gov/dva</a><br>
+        <strong>County Veteran Service Officers</strong> provide free state &amp; federal claims assistance
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Official Army Calculators (CAC required)</h4>
+      <p style="font-size: 0.9rem; margin: 0;">
+        For authoritative DoD retired pay estimates pulling your actual personnel data:<br>
+        <a href="https://myarmybenefits.us.army.mil/NEW-Benefit-Calculators/Retirement-Calculator/Medical-Calculator" target="_blank" rel="noopener">MyArmyBenefits — Medical Retirement Calculator</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <h3>Plan Early — It Pays Off</h3>
+    <p>The DES process can take many months. Start gathering documentation early: PEB findings, deployment orders, line-of-duty determinations, medical records, and your most recent NGB-23B point statement. These same documents support both your VA claim and a future CRSC application.</p>
+    <p>If anything in this guide doesn't match what your RSO or PEBLO tells you, follow them — they have your actual records.</p>
+    <div class="disclaimer">
+      Unofficial informational guide compiled from publicly available DoD, DFAS, HRC, VA, and Indiana Department of Revenue sources. Not legal, tax, or financial advice. Individual entitlements depend on your service record, PEB findings, VA rating, and current law. Verify all figures with your INARNG RSO, DFAS, HRC, and the VA before making financial decisions. Uses 2025 and 2026 published pay tables and 2025 VA compensation rates.
+    </div>
+  </div>
+</footer>
+
+<script>
+// 2026 pay table (monthly $) — selected ranks
+const PAY_2026 = {
+  E5: [[2,3343],[3,3598],[4,3776],[6,3947],[8,4110],[10,4300],[12,4395],[14,4422],[16,4422],[18,4422],[20,4422],[22,4422],[24,4422],[26,4422]],
+  E6: [[2,3401],[3,3743],[4,3908],[6,4068],[8,4236],[10,4612],[12,4760],[14,5044],[16,5131],[18,5194],[20,5268],[22,5268],[24,5268],[26,5268]],
+  E7: [[2,3932],[3,4291],[4,4456],[6,4673],[8,4844],[10,5135],[12,5300],[14,5592],[16,5835],[18,6001],[20,6177],[22,6245],[24,6475],[26,6598],[30,7067]],
+  E8: [[8,5657],[10,5907],[12,6062],[14,6247],[16,6448],[18,6811],[20,6995],[22,7308],[24,7482],[26,7909],[30,8068]],
+  E9: [[10,6910],[12,7067],[14,7264],[16,7496],[18,7731],[20,8105],[22,8423],[24,8756],[26,9268],[30,9730]],
+  W1: [[2,4057],[3,4494],[4,4611],[6,4859],[8,5152],[10,5585],[12,5786],[14,6069],[16,6346],[18,6565],[20,6766],[22,7010]],
+  W2: [[2,4622],[3,5059],[4,5194],[6,5286],[8,5586],[10,6052],[12,6282],[14,6509],[16,6787],[18,7005],[20,7201],[22,7437],[24,7592],[26,7714]],
+  W3: [[2,5223],[3,5441],[4,5664],[6,5738],[8,5971],[10,6431],[12,6910],[14,7136],[16,7398],[18,7666],[20,8150],[22,8477],[24,8672],[26,8879],[30,9162]],
+  W4: [[2,5720],[3,6152],[4,6329],[6,6503],[8,6802],[10,7098],[12,7398],[14,7848],[16,8244],[18,8620],[20,8928],[22,9228],[24,9669],[26,10032],[30,10445]],
+  W5: [[20,10170],[22,10686],[24,11070],[26,11495],[30,12071]],
+  O1: [[2,4150],[3,4320],[4,5222],[6,5222],[8,5222],[10,5222],[12,5222],[14,5222],[16,5222]],
+  O2: [[2,4782],[3,5446],[4,6272],[6,6484],[8,6618],[10,6618],[12,6618],[14,6618],[16,6618]],
+  O3: [[2,5535],[3,6273],[4,6771],[6,7383],[8,7737],[10,8125],[12,8376],[14,8788],[16,9004],[18,9004],[20,9004]],
+  O4: [[2,6294],[3,7286],[4,7773],[6,7881],[8,8332],[10,8816],[12,9419],[14,9888],[16,10214],[18,10402],[20,10510]],
+  O5: [[2,7295],[3,8219],[4,8787],[6,8894],[8,9250],[10,9462],[12,9929],[14,10272],[16,10714],[18,11392],[20,11714],[22,12033],[24,12394]],
+  O6: [[2,8751],[3,9614],[4,10245],[6,10245],[8,10284],[10,10725],[12,10784],[14,10784],[16,11396],[18,12480],[20,13115],[22,13751],[24,14113],[26,14479],[30,15189]]
+};
+
+// 2025 pay table (monthly $) — same structure
+const PAY_2025 = {
+  E5: [[2,3221],[3,3467],[4,3638],[6,3802],[8,3959],[10,4142],[12,4234],[14,4260],[16,4260],[18,4260],[20,4260],[22,4260],[24,4260],[26,4260]],
+  E6: [[2,3277],[3,3606],[4,3765],[6,3920],[8,4081],[10,4444],[12,4585],[14,4859],[16,4943],[18,5004],[20,5075],[22,5075],[24,5075],[26,5075]],
+  E7: [[2,3788],[3,4134],[4,4293],[6,4502],[8,4666],[10,4947],[12,5106],[14,5387],[16,5622],[18,5781],[20,5951],[22,6017],[24,6238],[26,6357],[30,6809]],
+  E8: [[8,5450],[10,5690],[12,5840],[14,6018],[16,6212],[18,6562],[20,6739],[22,7040],[24,7208],[26,7619],[30,7772]],
+  E9: [[10,6657],[12,6808],[14,6998],[16,7221],[18,7448],[20,7809],[22,8115],[24,8436],[26,8928],[30,9374]],
+  W1: [[2,3908],[3,4329],[4,4442],[6,4681],[8,4964],[10,5380],[12,5575],[14,5847],[16,6114],[18,6325],[20,6518],[22,6754]],
+  W2: [[2,4453],[3,4874],[4,5003],[6,5092],[8,5381],[10,5830],[12,6052],[14,6271],[16,6539],[18,6748],[20,6938],[22,7165],[24,7314],[26,7432]],
+  W3: [[2,5032],[3,5242],[4,5457],[6,5528],[8,5752],[10,6196],[12,6657],[14,6875],[16,7127],[18,7385],[20,7852],[22,8166],[24,8355],[26,8554],[30,8827]],
+  W4: [[2,5510],[3,5927],[4,6097],[6,6265],[8,6553],[10,6838],[12,7127],[14,7561],[16,7942],[18,8304],[20,8601],[22,8891],[24,9315],[26,9665],[30,10063]],
+  W5: [[20,9798],[22,10294],[24,10665],[26,11074],[30,11629]],
+  O1: [[2,3999],[3,4162],[4,5031],[6,5031],[8,5031],[10,5031],[12,5031],[14,5031],[16,5031]],
+  O2: [[2,4607],[3,5247],[4,6043],[6,6247],[8,6376],[10,6376],[12,6376],[14,6376],[16,6376]],
+  O3: [[2,5332],[3,6044],[4,6523],[6,7113],[8,7454],[10,7827],[12,8069],[14,8467],[16,8674],[18,8674],[20,8674]],
+  O4: [[2,6064],[3,7020],[4,7488],[6,7592],[8,8027],[10,8494],[12,9075],[14,9526],[16,9840],[18,10021],[20,10125]],
+  O5: [[2,7028],[3,7918],[4,8465],[6,8569],[8,8911],[10,9115],[12,9565],[14,9896],[16,10322],[18,10975],[20,11285],[22,11592],[24,11941]],
+  O6: [[2,8431],[3,9262],[4,9870],[6,9870],[8,9908],[10,10333],[12,10389],[14,10389],[16,10979],[18,12023],[20,12635],[22,13247],[24,13596],[26,13949],[30,14925]]
+};
+
+// Look up pay from a table given rank and TIS. Returns largest TIS row ≤ requested.
+function lookupPay(table, rank, tis) {
+  const rows = table[rank];
+  if (!rows) return 0;
+  let best = rows[0][1];
+  for (const [threshold, amt] of rows) {
+    if (tis >= threshold) best = amt;
+    else break;
+  }
+  return best;
+}
+
+// Estimate High-3 as average of 2025 and 2026 pay (rough proxy for 36-month average)
+function estimateHigh3(rank, tis) {
+  const p25 = lookupPay(PAY_2025, rank, tis);
+  const p26 = lookupPay(PAY_2026, rank, tis);
+  return Math.round((p25 + p26) / 2);
+}
+
+// 2025 VA disability rates (monthly $)
+const VA_RATES = {
+  alone: {0:0, 10:175.51, 20:346.95, 30:537.42, 40:774.16, 50:1102.04, 60:1395.93, 70:1759.19, 80:2044.89, 90:2297.96, 100:3831.30},
+  spouse: {0:0, 10:175.51, 20:346.95, 30:600.42, 40:859.16, 50:1208.04, 60:1523.93, 70:1908.19, 80:2214.89, 90:2489.96, 100:4044.91},
+  spouse1child: {0:0, 10:175.51, 20:346.95, 30:647.42, 40:921.16, 50:1284.04, 60:1614.93, 70:2014.19, 80:2335.89, 90:2625.96, 100:4201.35},
+  spouse2child: {0:0, 10:175.51, 20:346.95, 30:683.42, 40:969.16, 50:1344.04, 60:1686.93, 70:2098.19, 80:2435.89, 90:2740.96, 100:4324.55}
+};
+
+const fmt = n => '$' + Math.round(n).toLocaleString();
+
+let basePayOverridden = false;
+
+function updateAutoFields() {
+  const rank = document.getElementById('rank').value;
+  const tis = +document.getElementById('tis').value;
+  const points = +document.getElementById('points').value || 0;
+
+  const credYears = points / 360;
+  document.getElementById('years-display').textContent = credYears.toFixed(2) + ' years';
+
+  if (!basePayOverridden) {
+    document.getElementById('basepay').value = estimateHigh3(rank, tis);
+  }
+}
+
+function calc() {
+  updateAutoFields();
+
+  const base = +document.getElementById('basepay').value || 0;
+  const points = +document.getElementById('points').value || 0;
+  const years = points / 360;
+  const dod = +document.getElementById('dodrating').value;
+  const va = +document.getElementById('varating').value;
+  const deps = document.getElementById('deps').value;
+  const crscRating = +document.getElementById('crscrating').value;
+
+  const dodPct = Math.min(dod, 75) / 100;
+  const longPct = Math.min(years * 2.5, 75) / 100;
+  const disabilityPay = base * dodPct;
+  const longevityPay = base * longPct;
+  const gross = Math.max(disabilityPay, longevityPay);
+  const method = disabilityPay >= longevityPay ? 'disability method wins' : 'longevity method wins';
+
+  const vaComp = VA_RATES[deps][va] || 0;
+  const waiver = Math.min(gross, vaComp);
+
+  const crdpEligible = years >= 20 && va >= 50;
+  let crdpRestore = 0;
+  if (crdpEligible) {
+    const cap = longevityPay;
+    const restoredPay = Math.min(gross, cap);
+    crdpRestore = Math.max(0, restoredPay - (gross - waiver));
+  }
+
+  let crscPay = 0;
+  if (crscRating >= 10 && va > 0) {
+    const crscBase = VA_RATES[deps][crscRating] || 0;
+    const ceiling = Math.min(waiver, longevityPay);
+    crscPay = Math.min(crscBase, ceiling);
+  }
+
+  const wDfas = gross - waiver;
+  const wTotal = wDfas + vaComp;
+  const wTaxfree = vaComp;
+  const cDfas = (gross - waiver) + crdpRestore;
+  const cTotal = cDfas + vaComp;
+  const cTaxfree = vaComp;
+  const sDfas = gross - waiver;
+  const sTotal = sDfas + vaComp + crscPay;
+  const sTaxfree = vaComp + crscPay;
+
+  document.getElementById('gross').textContent = fmt(gross);
+  document.getElementById('grossmethod').textContent = method;
+  document.getElementById('vacomp').textContent = fmt(vaComp);
+  document.getElementById('waiver').textContent = fmt(waiver);
+  document.getElementById('longcap').textContent = fmt(longevityPay);
+
+  document.getElementById('w-dfas').textContent = fmt(wDfas);
+  document.getElementById('w-va').textContent = fmt(vaComp);
+  document.getElementById('w-crsc').textContent = '$0';
+  document.getElementById('w-total').textContent = fmt(wTotal);
+  document.getElementById('w-taxfree').textContent = 'tax-free: ' + fmt(wTaxfree);
+
+  document.getElementById('c-dfas').textContent = fmt(cDfas);
+  document.getElementById('c-va').textContent = fmt(vaComp);
+  document.getElementById('c-crsc').textContent = '$0';
+  document.getElementById('c-total').textContent = fmt(cTotal);
+  document.getElementById('c-taxfree').textContent = 'tax-free: ' + fmt(cTaxfree);
+  document.getElementById('crdpstatus').textContent = crdpEligible ? 'automatic (qualified)' : 'NOT eligible';
+  document.getElementById('scen-crdp').classList.toggle('dim', !crdpEligible);
+
+  document.getElementById('s-dfas').textContent = fmt(sDfas);
+  document.getElementById('s-va').textContent = fmt(vaComp);
+  document.getElementById('s-crsc').textContent = fmt(crscPay);
+  document.getElementById('s-total').textContent = fmt(sTotal);
+  document.getElementById('s-taxfree').textContent = 'tax-free: ' + fmt(sTaxfree);
+  document.getElementById('crscstatus').textContent = crscPay > 0 ? 'DD 2860 to HRC' : 'no combat-related rating';
+  document.getElementById('scen-crsc').classList.toggle('dim', crscPay === 0);
+
+  const alert = document.getElementById('alert');
+  alert.style.display = 'none';
+  if (years < 20 && dod < 30) {
+    alert.className = 'alert warn';
+    alert.style.display = 'block';
+    alert.innerHTML = '<strong>⚠ Below threshold:</strong> Under 30% DoD with fewer than 20 creditable years means medical separation with severance pay, not retirement. Calculator assumes retirement for illustration only.';
+  } else if (years < 20) {
+    alert.className = 'alert info';
+    alert.style.display = 'block';
+    alert.innerHTML = '<strong>Chapter 61 under 20 creditable years:</strong> CRDP is not available. CRSC is your only concurrent-receipt option.';
+  }
+
+  // BEST OUTCOME DETERMINATION
+  const scenarios = [
+    { id: 'waiver', name: 'Waiver Only', total: wTotal, taxfree: wTaxfree, available: true, badgeId: 'badge-w' },
+    { id: 'crdp', name: 'With CRDP', total: cTotal, taxfree: cTaxfree, available: crdpEligible, badgeId: 'badge-c' },
+    { id: 'crsc', name: 'With CRSC', total: sTotal, taxfree: sTaxfree, available: crscPay > 0, badgeId: 'badge-s' }
+  ];
+  ['scen-waiver', 'scen-crdp', 'scen-crsc'].forEach(id => document.getElementById(id).classList.remove('winner'));
+  ['badge-w', 'badge-c', 'badge-s'].forEach(id => document.getElementById(id).style.display = 'none');
+
+  const available = scenarios.filter(s => s.available);
+  available.sort((a, b) => {
+    if (Math.abs(a.total - b.total) > 1) return b.total - a.total;
+    return b.taxfree - a.taxfree;
+  });
+  const best = available[0];
+
+  if (best) {
+    document.getElementById('scen-' + best.id).classList.add('winner');
+    document.getElementById(best.badgeId).style.display = 'inline-block';
+  }
+
+  const bestWinnerEl = document.getElementById('best-winner');
+  const bestAmountEl = document.getElementById('best-amount');
+  const bestReasonEl = document.getElementById('best-reason');
+
+  if (best) {
+    bestWinnerEl.textContent = best.name;
+    bestAmountEl.textContent = fmt(best.total) + '/month';
+
+    let reason = '';
+    if (best.id === 'crsc' && crdpEligible && crscPay > 0) {
+      const diff = best.total - cTotal;
+      if (diff > 0) {
+        reason = `CRSC pays ${fmt(diff)}/month more than CRDP in gross terms — AND it's tax-free, while CRDP is taxable. Strong CRSC case. File DD 2860 with HRC.`;
+      } else {
+        reason = `CRSC and CRDP are similar in gross terms, but CRSC is tax-free (${fmt(best.taxfree)} of ${fmt(best.total)}). CRSC usually wins after federal taxes — Indiana taxes neither.`;
+      }
+    } else if (best.id === 'crdp' && crscPay > 0) {
+      const diff = best.total - sTotal;
+      reason = `CRDP pays ${fmt(diff)}/month more in gross terms, but it's federally taxable. Compare after-tax: if your federal bracket is over ~22%, CRSC may win net. Indiana exempts both fully.`;
+    } else if (best.id === 'crsc' && !crdpEligible) {
+      reason = `Under 20 creditable years means CRDP is off the table. CRSC adds ${fmt(crscPay)}/month tax-free on top of your waiver-reduced retired pay. File DD 2860 with HRC as soon as your VA rating is final.`;
+    } else if (best.id === 'crdp' && crscPay === 0) {
+      reason = `CRDP applies automatically — DFAS enrolls you. Restores ${fmt(crdpRestore)}/month of waived retired pay. If any of your conditions are combat-related, file DD 2860 anyway — DFAS will pay the higher of CRDP vs CRSC.`;
+    } else if (best.id === 'waiver') {
+      reason = `Neither CRDP nor CRSC applies with these inputs. Your VA waiver still shifts taxable retired pay into tax-free VA compensation (${fmt(best.taxfree)} tax-free), so you're not "losing" the value — just changing its tax treatment.`;
+    } else {
+      reason = `Tax-free portion: ${fmt(best.taxfree)} of ${fmt(best.total)} total.`;
+    }
+    bestReasonEl.textContent = reason;
+  }
+}
+
+['rank', 'tis', 'points', 'dodrating', 'varating', 'deps', 'crscrating'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calc);
+  document.getElementById(id).addEventListener('change', calc);
+});
+
+const basePayInput = document.getElementById('basepay');
+basePayInput.addEventListener('input', () => { basePayOverridden = true; calc(); });
+basePayInput.addEventListener('dblclick', () => { basePayOverridden = false; updateAutoFields(); calc(); });
+
+calc();
+</script>
+
+</body>
+</html>
